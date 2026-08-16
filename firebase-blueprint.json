@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Order Record",
+      "description": "Customer order submission and payment details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "customerAddress": { "type": "string" },
+        "notes": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "senderPhone": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "amount": { "type": "number" },
+        "productName": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "securityCode": { "type": "string" }
+      },
+      "required": ["id", "customerName", "customerPhone", "paymentMethod", "senderPhone", "transactionId", "amount", "status"]
+    },
+    "SecurityCode": {
+      "title": "Customer Security Access Code",
+      "description": "Unique security access codes generated for customer orders",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "orderId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "securityCode": { "type": "string" },
+        "productName": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "accessSent": { "type": "boolean" },
+        "accessSentAt": { "type": "string" }
+      },
+      "required": ["id", "orderId", "customerName", "customerPhone", "securityCode"]
+    },
+    "Setting": {
+      "title": "Landing Settings",
+      "description": "Configuration settings for landing page and admin",
+      "type": "object",
+      "properties": {
+        "heroTitle": { "type": "string" },
+        "deliveryAccessLink": { "type": "string" },
+        "deliveryAccessPassword": { "type": "string" },
+        "deliverySecurityCode": { "type": "string" },
+        "whatsappConfirmationTemplate": { "type": "string" },
+        "whatsappDeliveryTemplate": { "type": "string" }
+      }
+    },
+    "TrafficLog": {
+      "title": "Traffic Log",
+      "description": "Visitor traffic and analytics log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "dateStr": { "type": "string" },
+        "timeStr": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Customer order records"
+    },
+    "/security_codes/{codeId}": {
+      "schema": "SecurityCode",
+      "description": "Unique security access codes for customer access"
+    },
+    "/settings/{settingId}": {
+      "schema": "Setting",
+      "description": "Landing page settings document"
+    },
+    "/traffic_logs/{logId}": {
+      "schema": "TrafficLog",
+      "description": "Analytics and traffic logs"
+    }
+  }
+}

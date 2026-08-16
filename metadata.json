@@ -1,0 +1,6 @@
+{
+  "name": "Digital Product Landing Page",
+  "description": "High-converting, ultra-clean Bengali digital product sales page with dynamic admin panel and WhatsApp checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

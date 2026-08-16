@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <script>
+      (function() {
+        try {
+          var nativeFetch = window.fetch ? window.fetch.bind(window) : null;
+          var _fetch = nativeFetch;
+          Object.defineProperty(window, 'fetch', {
+            get: function() {
+              return _fetch;
+            },
+            set: function(val) {
+              _fetch = val;
+            },
+            configurable: true,
+            enumerable: true
+          });
+        } catch (e) {
+          try {
+            var nativeFetch2 = window.fetch;
+            var _fetch2 = nativeFetch2;
+            Object.defineProperty(Object.getPrototypeOf(window), 'fetch', {
+              get: function() {
+                return _fetch2;
+              },
+              set: function(val) {
+                _fetch2 = val;
+              },
+              configurable: true,
+              enumerable: true
+            });
+          } catch (err) {
+            // ignore fallback
+          }
+        }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digiduct Mega Bundle</title>
+    <!-- Google Fonts: Hind Siliguri & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-white text-slate-900 font-['Hind_Siliguri',sans-serif] antialiased selection:bg-[#6C2CF1] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
